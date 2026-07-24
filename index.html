@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanvasCore Official Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0a0b0d;
+            color: #d1d5db;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            padding-bottom: 80px;
+        }
+
+        /* ヘッダー領域 */
+        header {
+            background-color: #111318;
+            border-bottom: 1px solid #222630;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* コンテナ */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+        }
+
+        /* カテゴリーセクション */
+        .category-section {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333846;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .category-subtitle {
+            color: #8890a0;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        /* グリッドレイアウト */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .card-grid-full {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* カード形式スタイル */
+        .card {
+            background-color: #13151b;
+            border: 1px solid #222630;
+            border-radius: 8px;
+            padding: 24px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: #4f5666;
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #1e222b;
+        }
+
+        .card-title {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .card-tag {
+            background-color: #1e222b;
+            color: #9aa0a6;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .card-body {
+            color: #a0a5b0;
+            font-size: 0.92rem;
+            text-align: justify;
+        }
+
+        .card-body p {
+            margin-bottom: 12px;
+        }
+
+        .card-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-body li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 6px;
+        }
+
+        .card-body li::before {
+            content: "■";
+            position: absolute;
+            left: 0;
+            color: #666c7a;
+            font-size: 0.7rem;
+            top: 2px;
+        }
+
+        /* 警告・特定注記カード */
+        .notice-card {
+            background-color: #1a1213;
+            border: 1px solid #3d2224;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .notice-card p {
+            color: #e59a9a;
+            font-size: 0.88rem;
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555b66;
+            font-size: 0.85rem;
+            border-top: 1px solid #1a1c22;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header>
+        <h1>CanvasCore</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- カテゴリー0：公式組織概要説明書 -->
+        <section class="category-section">
+            <div class="category-title">
+                <span>CanvasCore 公式組織概要説明書</span>
+                <span class="category-subtitle">発行：CanvasCore総本部</span>
+            </div>
+            <div class="card-grid-full">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">管理コード・統制規律</span>
+                        <span class="card-tag">CC-ORG-2026</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>【管理コード：CC-ORG-2026】</strong></p>
+                        <p><strong>【統制規律：CanvasCoreガバナンス条項・第14条（情報防衛）に基づく非公開指定】</strong></p>
+                        <p style="margin-top: 10px;">
+                            本書は、当組織（CanvasCore総本部）の基本理念、ガバナンス体制、およびセキュリティ方針を外部に公表するための公式文書であり、内部の具体的インフラ、財務データ、および固有プロジェクトの詳細は、組織統制規律に基づき完全なるブラックボックス（不可侵領域）として秘匿されています。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-grid" style="margin-top: 20px;">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Ⅰ. 組織理念および基本方針</span>
+                        <span class="card-tag">概要-1</span>
+                    </div>
+                    <div class="card-body">
+                        当組織は、次世代のクリエイティブ創出、高度なシステム開発、および自立型人材の育成を目的として組織された、独自の「フラットガバナンス」を敷く実力主義ギルド（任意団体）です。年齢や従来の社会的属性にとらわれず、成果物の論理的整合性と技術的クオリティのみでメンバーをフラットに評価する高度な統制システムを構築しています。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Ⅱ. セキュリティおよび情報防衛</span>
+                        <span class="card-tag">概要-2</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>（完全なブラックボックスの絶対的大原則）</strong></p>
+                        <p>当組織は、所属する未成年者を含むすべてのメンバーの安全確保、および保有する知的財産・開発資産の防衛を最優先の義務と定義しています。</p>
+                        <ul>
+                            <li><strong>1. 厳格な秘密保持（NDAマスター）の徹底:</strong> 独自の機密保持契約（NDA）締結が絶対条件。</li>
+                            <li><strong>2. 物理・情報インフラの非公開化:</strong> 所在地・構造は一律非公開。</li>
+                            <li><strong>3. 自署・捺印による契約締結の厳格化:</strong> 未成年加入時は親権者連名で署名・捺印する2段階ステップ。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Ⅲ. 統制システム</span>
+                        <span class="card-tag">概要-3</span>
+                    </div>
+                    <div class="card-body">
+                        <p>当組織の意思決定および人事・労務管理は、個人の感情や主観を介入させないため、高度に自動化された中央統制システムによって稼働しています。</p>
+                        <ul>
+                            <li><strong>1. 中央人事統制監査システム（CSV）:</strong> アカウント権限・資産を一元管理。</li>
+                            <li><strong>2. 自動パージ仕様:</strong> 規律違反検知時、公式LINE・Discord等の通信インフラを即座に恒久ロックし強制解除。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Ⅳ. 組織指導体制</span>
+                        <span class="card-tag">概要-4</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>最高指導者（代表）：</strong> 吉浦 蒼空</p>
+                        <p><strong>最高監査：</strong> 中央管理部</p>
+                        <p><strong>統制執行機関：</strong></p>
+                        <ul>
+                            <li>CanvasCoreHR人材評価協議委員会</li>
+                            <li>中央人事統制局法務部会</li>
+                            <li>情報管理局情報管理委員会</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="notice-card">
+                <p>■ 本書に関する一切の問い合わせ、開示要求、および問い合わせの受付は、当組織のガバナンス規律（完全なるブラックボックスの絶対的大原則）に基づき、一切の対応をいたしません。</p>
+            </div>
+        </section>
+
+        <!-- カテゴリー1：前文 -->
+        <section class="category-section">
+            <div class="category-title">
+                <span>組織内規律郡 前文</span>
+                <span class="category-subtitle">発行：CanvasCore総本部</span>
+            </div>
+            <div class="card-grid-full">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">CanvasCore 宣言および絶対的誓約</span>
+                        <span class="card-tag">PREAMBLE</span>
+                    </div>
+                    <div class="card-body">
+                        <p>CanvasCoreは、比類なき創造性と先進技術を結集し、新たなる価値を世界へ提示し続ける精鋭組織である。我々が追求する創作活動および革新的プロジェクトの成果は、組織に属する全メンバーの叡智と情熱の結晶であり、いかなる理由があろうとも外部の不当な干渉、侵害、または破壊工作から完璧に防衛されなければならない。</p>
+                        <p>本「組織内規律郡」は、組織の絶対的な安全保障、統治系統の厳格な維持、そして活動に従事する全メンバーの尊厳とプライバシーを永久に保護することを目的として制定される。本規律集に刻まれた全条項は、単なる努力目標ではなく、本組織に身を置くすべての者が例外なく遵守すべき「絶対的誓約」である。</p>
+                        <p>我々は、一人ひとりが組織の防衛線であることを深く自覚し、最高指導者の指揮のもと、強固な結束と鉄の規律をもって活動にまい進することをここに宣言する。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第一章 -->
+        <section class="category-section">
+            <div class="category-title">
+                <span>第一章 情報防衛規律</span>
+                <span class="category-subtitle">【完全なるブラックボックスの絶対的大原則】</span>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">情報分類および絶対秘密保持義務</span>
+                        <span class="card-tag">第1条</span>
+                    </div>
+                    <div class="card-body">
+                        本組織内で生成、取り扱い、または共有される一切の情報は、重要度に応じて「最上級極秘」「組織機密」「部内限定」のいずれかに分類され、例外なく保護対象とする。メンバーは、組織の明示的かつ書面による事前許可がない限り、いかなる内部情報も組織外の第三者に対し開示、漏洩、または示唆してはならない。口頭、書面、電子データ、映像、音声、暗号化通信等、情報の形態や伝達手段を問わず、本規律に定める秘密保持義務が適用される。メンバーの退会、除名、その他の理由による組織からの離脱後においても、本条に基づく秘密保持義務は期間の定めなく永久に存続する。情報アクセス権限は「知る必要性の原則（Need-to-know原則）」に基づき、業務遂行上不可欠な最小限のメンバーにのみ与えられる。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">通信経路および使用端末の統制</span>
+                        <span class="card-tag">第2条</span>
+                    </div>
+                    <div class="card-body">
+                        本組織の活動に関する通信は、指定された暗号化通信ツールおよびセキュアなチャネル内のみで行うものとする。指定外の個人メール、一般SNS、未承認のクラウドサービス等を用いた業務上のやり取りを一切禁止する。活動に使用する電子端末には、組織が指定するセキュリティ対策を施さなければならない。業務関連データを個人所有の未承認端末や外部記憶媒体へ保存または転送することを禁止する。端末の紛失、盗難、またはウイルス感染等の不測の事態が発生した場合、直ちに管理者に報告し、リモートワイプ等の防衛措置を実行しなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">物理的拠点およびロケーション情報の防衛</span>
+                        <span class="card-tag">第3条</span>
+                    </div>
+                    <div class="card-body">
+                        本組織が保有または使用するオフィス、スタジオ、サテライト拠点、その他の物理的座標は、すべて非公開の重要機密とする。事前の許可なく、拠点内部の写真撮影、動画撮影、録音、または位置情報（GPSデータ）の発信を行ってはならない。第三者を物理的拠点に同伴または招待することは、最高指導者または指定管理者の書面許可がない限り固く禁止する。拠点への入退室には、指定された認証ID、暗証番号、または生体認証を使用し、貸与された認証手段の他者譲渡を禁止する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">外部からの不当干渉および圧力に対する遮断プロトコル</span>
+                        <span class="card-tag">第4条</span>
+                    </div>
+                    <div class="card-body">
+                        保護者、学校関係者、公的機関、その他いかなる第三者からの不当な介入、情報開示請求、または活動妨害に対しても、組織は一括して遮断（ブラックボックス化）の姿勢を貫く。外部からの直接的な接触や問合せを受けたメンバーは、個人で判断して回答してはならず、「回答権限がない」旨を告げて直ちに統治部門へ引き継がなければならない。外部からの不当な圧力や威嚇に対しては、組織のリーガル部門が法的な対抗措置を即座に発動する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">キルスイッチおよび緊急データ消去手順</span>
+                        <span class="card-tag">第5条</span>
+                    </div>
+                    <div class="card-body">
+                        組織の安全が致命的に脅かされた場合、最高指導者または防衛責任者の判断により緊急データ全消去（キルスイッチ）を発動できる。キルスイッチが発動された場合、指定された暗号化ストレージおよび通信アカウントは即座に無効化および物理破棄される。メンバーは、キルスイッチ発動の信号を受信した場合、指示に従い手元のローカルデータおよび端末の削除プロセスを実行しなければならない。緊急消去手順の実行を妨害する行為、または消去対象データの退避・バックアップ試行行為を固く禁止する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">ソーシャルエンジニアリングおよび不審接触の警戒</span>
+                        <span class="card-tag">第6条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバーは、なりすまし、フィッシング、関係者を装った接触等、あらゆるソーシャルエンジニアリングの手口に対して常時警戒を怠ってはならない。内部情報を聞き出そうとする不審な動向や接触を検知した場合は、速やかに監視窓口へ通報しなければならない。不審な人物への情報開示や誘導への加担は、意図の有無にかかわらず重大な規律違反とする。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">暗号鍵および認証情報の管理</span>
+                        <span class="card-tag">第7条</span>
+                    </div>
+                    <div class="card-body">
+                        組織から付与された暗号鍵、パスワード、トークン等の認証情報は、自己の責任において厳重に管理しなければならない。いかなる理由があろうとも、認証情報を第三者や他のメンバーへ譲渡、共有、または貸与してはならない。認証情報の漏洩またはその疑いが生じた場合は、即座に無効化手続きを申請しなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">外部メディアおよびSNS発信の禁止</span>
+                        <span class="card-tag">第8条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバーは、いかなるメディアからの取材、出演依頼、または情報提供の要請に対しても、個人の判断で応じてはならない。個人のSNSアカウントにおいて、組織の活動、内部画像、制作物、またはそれらを匂わせる一切の投稿・発信を固く禁止する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">退会・離脱時のデータ完全消去手続き</span>
+                        <span class="card-tag">第9条</span>
+                    </div>
+                    <div class="card-body">
+                        組織を離脱するメンバーは、所有する一切の内部データ、文書、アクセス権限、および貸与品を直ちに返還または復元不可能な方法で完全消去しなければならない。離脱にあたっては、離脱後も永久に秘密保持義務を負う旨の最終確認書類に合意・署名を行わなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">防衛規律違反に対する法的措置および処分</span>
+                        <span class="card-tag">第10条</span>
+                    </div>
+                    <div class="card-body">
+                        本章に定める情報防衛規律への違反行為が発覚した場合、組織は対象者に対して即時の除名処分を言い渡す。また、漏洩や違反によって組織に生じた物理的・経済的・信用上の損害について、専属弁護団を通じて民事上の損害賠償請求および刑事告発を遅滞なく執行する。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二章 -->
+        <section class="category-section">
+            <div class="category-title">
+                <span>第二章 統治規律</span>
+                <span class="category-subtitle">【指導系統一元化およびトップダウン方式の原則】</span>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">最高指揮権の不可侵と一元化</span>
+                        <span class="card-tag">第1条</span>
+                    </div>
+                    <div class="card-body">
+                        本組織の最高指揮権および最終決定権は、代表最高指導者（アメ）に唯一絶対として帰属する。組織内のすべての意思決定、命令、および戦略方針は、最高指導者を頂点とする単一のトップダウンラインを通じて下達される。メンバーは、最高指導者および指定された直属の担当者からの命令に対し、迅速かつ確実に服従しなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">命令下達および報告の順守</span>
+                        <span class="card-tag">第2条</span>
+                    </div>
+                    <div class="card-body">
+                        担当者からの命令を受領したメンバーは、即座に着手しなければならない。業務上のトラブル、ミス、または遅延が発生した場合は、直ちに上報しなければならない。ネガティブな情報の隠蔽、報告の遅延、または虚偽の報告を行った者に対しては、最も重い懲戒処分を科す。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">指揮権の継承および代理執行</span>
+                        <span class="card-tag">第3条</span>
+                    </div>
+                    <div class="card-body">
+                        最高指導者が通信不通または行動不能となった場合に備え、事前に指定された指揮権継承順位を策定する。第1順位継承者は最高指導者の不在が確定した時点で、あらかじめ定められた限度内で臨時の指揮権を行使する。臨時の指揮権行使者は、最高指導者が復帰した時点で即座に指揮権を返還し、全経過を詳細報告しなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">命令の優先および合議の制限</span>
+                        <span class="card-tag">第4条</span>
+                    </div>
+                    <div class="card-body">
+                        上級者の命令と下級者の意見が対立した場合、いかなる場合も上級者の命令が優先される。組織内における横断的な合議や過半数決議によって、上位指示を覆すことは一切できない。最高指導者の決定および裁定は最終のものであり、組織内における不服申し立ての対象とはならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">権限委任と越権行為の禁止</span>
+                        <span class="card-tag">第5条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバー個人の裁量権は、担当者より明示的に委任された範囲内でのみ行使することができる。明示された権限範囲を超えて独断で意思決定や外部交渉を行う越権行為を固く禁止する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">指揮系統の維持と迂回報告の禁止</span>
+                        <span class="card-tag">第6条</span>
+                    </div>
+                    <div class="card-body">
+                        命令の伝達ルートを迂回する行為（飛び越し指示および飛び越し報告）を原則として禁止する。メンバーは直属の担当者を経由して命令を受領し、報告を行わなければならない。副指揮系統の重複設置や組織の二重化は厳重に排除される。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">不服従に対する即時除名規定</span>
+                        <span class="card-tag">第7条</span>
+                    </div>
+                    <div class="card-body">
+                        正当な理由なく指示や命令を拒否、遅延、または妨害する行為は、組織の統治構造を揺るがす重大な背信行為とみなす。不服従が認められた対象者に対しては、統治部門の判断により即座にすべての権限を停止し、除名処分を適用する。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三章 -->
+        <section class="category-section">
+            <div class="category-title">
+                <span>第三章 プライバシー規律</span>
+                <span class="category-subtitle">【メンバー・組織の情報の機密扱いの原則】</span>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">メンバー個人情報の最上位機密扱い</span>
+                        <span class="card-tag">第1条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバーの本名、生年月日、自宅住所、電話番号、個人メールアドレス、学校名、勤務先、家族構成等は、すべて最上位機密情報として扱う。組織内における日常のコミュニケーションは、付与されたコードネーム（暗号名）のみを使用し、本名の使用を原則禁止する。他者のプライベートな身元や背景を詮索、追跡、または特定しようとする行為を厳重に禁止する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">顔写真・位置情報の非公開原則</span>
+                        <span class="card-tag">第2条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバーの顔写真、音声、位置情報（GPSデータ）等を許可なく撮影、録音、または公開する行為を固く禁止する。活動専用端末における位置情報機能は、指定された業務目的以外では常にオフに設定しなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">外部からの身元照会に対する完全拒絶</span>
+                        <span class="card-tag">第3条</span>
+                    </div>
+                    <div class="card-body">
+                        第三者や外部機関からのメンバーの身元照会に対しては、警察の公的捜査協力を除き、一律に「該当者なし」または拒絶の回答を行う。家族や親族に対しても、組織内での他のメンバーの身元や詳細を話してはならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">コードネーム紐付けデータの厳重管理</span>
+                        <span class="card-tag">第4条</span>
+                    </div>
+                    <div class="card-body">
+                        カモフラージュされたコードネームと実名の紐付けテーブルは、最高指導者および指定された監察役のみがアクセスできる最高機密データベースにて管理する。不当なアクセス試行や解読行為が検知された場合、即座にセキュリティプロトコルを発動する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">プライバシー侵害に対する罰則</span>
+                        <span class="card-tag">第5条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバーの個人情報を意図的に外部へ漏洩させた場合、または組織内で他者のプライバシーを不当に暴いた場合、即時除名処分とともに、被った損害に対する賠償請求を法的手段により執行する。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四章 -->
+        <section class="category-section">
+            <div class="category-title">
+                <span>第四章 組織内活動の基本的規律</span>
+                <span class="category-subtitle">【規律の全体周知および遵守の原則】</span>
+            </div>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">規律の全体周知と誓約義務</span>
+                        <span class="card-tag">第1条</span>
+                    </div>
+                    <div class="card-body">
+                        本組織の全メンバーは、加入と同時に本規律集の全条項を熟読し、完全に理解した上で遵守する義務を負う。規律集の最新版は、組織内の暗号化ポータル上に常時掲示され、全メンバーが確認できる状態を維持する。メンバーは「規律を知らなかった」ことを理由として、規律違反の責任を回避することはできない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">時間厳守および活動誠実義務</span>
+                        <span class="card-tag">第2条</span>
+                    </div>
+                    <div class="card-body">
+                        メンバーは、指定された活動時間、会議開始時間、およびタスクの提出期限を厳格に遵守しなければならない。やむを得ない事情により遅刻、欠席、または期限延期が必要な場合は、事前に理由と代替案を添えて担当者へ報告しなければならない。無断遅刻、無断欠席、またはタスクの放置を重ねる者に対しては、活動資格の停止を含む処分を行う。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">コミュニケーションにおける礼節と規律</span>
+                        <span class="card-tag">第3条</span>
+                    </div>
+                    <div class="card-body">
+                        組織内におけるやり取りにおいては、互いの人格を尊重し、建設的かつ効率的なコミュニケーションを心掛けなければならない。担当者および先輩メンバーに対しては、適切な敬語と節度ある態度をもって接しなければならない。誹謗中傷、暴言、人格否定、威圧的な言動、またはハラスメントに該当する行為を一切禁止する。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">利益相反行為および信用失墜行為の禁止</span>
+                        <span class="card-tag">第4条</span>
+                    </div>
+                    <div class="card-body">
+                        組織の保有するアセット、ノウハウを無断で使用し、個人的な利益を得る行為（利益相反行為）を禁止する。組織の名誉や信用を著しく傷つける言動、反社会的な行為、または違法行為への関与を厳重に禁ずる。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">活動資材および機材の適正管理</span>
+                        <span class="card-tag">第5条</span>
+                    </div>
+                    <div class="card-body">
+                        組織から貸与または管理を委託された自動化ツールおよびデータアセットは、適切な維持管理を行い、私的利用を行ってはならない。損壊や紛失が発生した場合は直ちに報告し、過失の程度に応じて補償責任を負うものとする。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">反社会的勢力および有害団体との遮断</span>
+                        <span class="card-tag">第6条</span>
+                    </div>
+                    <div class="card-tag" style="display:none;"></div>
+                    <div class="card-body">
+                        反社会的勢力、過激な団体、または組織の安全を脅かす第三者勢力との一切の関係を遮断する。万が一、これらの勢力からの接触やアプローチがあった場合は、直ちに弁護団および防衛部門へ上報しなければならない。
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">規律違反に対する懲戒処分規定</span>
+                        <span class="card-tag">第7条</span>
+                    </div>
+                    <div class="card-body">
+                        本規律集に掲げる各条項に違反した者に対し、組織は違反の軽重に応じて「戒告」「役職解任」「活動停止」「強制除名」の懲戒処分を下す。重大な規律違反により組織に損害を与えた者には、法的措置を含めた厳正な対処を行う。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <p>&copy; 2026 CanvasCore General Headquarters. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
